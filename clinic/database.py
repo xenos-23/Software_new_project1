@@ -10,7 +10,7 @@ class Database:
     def connect(self):
         if self.connection is None:
             Path(self.path).parent.mkdir(parents=True, exist_ok=True)
-            self.connection = sqlite3.connect(self.path)
+            self.connection = sqlite3.connect(self.path, check_same_thread=False)
             self.connection.row_factory = sqlite3.Row
         return self.connection
 
