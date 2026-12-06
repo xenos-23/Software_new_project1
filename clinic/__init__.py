@@ -1,0 +1,1 @@
+"""Clinic appointment application package."""

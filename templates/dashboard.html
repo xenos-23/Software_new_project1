@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare | Clinic Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand"><div class="brand-mark">+</div><span>MediCare</span></div>
+        <nav>
+            <button class="nav-item active" data-view="overview"><span>▦</span> Overview</button>
+            <button class="nav-item" data-view="appointments"><span>◷</span> Appointments</button>
+            <button class="nav-item" data-view="doctors"><span>♙</span> Doctors</button>
+            <button class="nav-item" data-view="patients"><span>♧</span> Patients</button>
+            <button class="nav-item" data-view="prescriptions"><span>⌁</span> Prescriptions</button>
+        </nav>
+        <div class="sidebar-user">
+            <div class="avatar">AD</div>
+            <div><strong>Admin User</strong><small>Administrator</small></div>
+        </div>
+    </aside>
+
+    <main>
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">MONDAY, DECEMBER 7</p>
+                <h1>Good morning, Admin</h1>
+            </div>
+            <div class="top-actions">
+                <button class="icon-button" id="notificationButton" aria-label="Notifications">♢<b id="notificationCount">1</b></button>
+                <button class="primary-button" data-action="new-appointment">+ New Appointment</button>
+            </div>
+        </header>
+
+        <section id="overviewView" class="view active">
+            <div class="stats-grid">
+                <article class="stat-card"><div class="stat-icon blue">♧</div><div><p>Total Patients</p><h2>{{ summary.patients }}</h2><small>Registered patients</small></div></article>
+                <article class="stat-card"><div class="stat-icon green">♙</div><div><p>Doctors</p><h2>{{ summary.doctors }}</h2><small>Across 5 departments</small></div></article>
+                <article class="stat-card"><div class="stat-icon orange">◷</div><div><p>Appointments</p><h2>{{ summary.appointments }}</h2><small>Active bookings</small></div></article>
+                <article class="stat-card"><div class="stat-icon purple">!</div><div><p>Pending</p><h2>{{ summary.pending }}</h2><small>Needs confirmation</small></div></article>
+            </div>
+
+            <div class="content-grid">
+                <section class="panel appointments-panel">
+                    <div class="panel-header"><div><p class="section-label">TODAY</p><h2>Appointments</h2></div><button class="text-button" data-view-link="appointments">View all →</button></div>
+                    <div id="recentAppointments" class="appointment-list"></div>
+                </section>
+                <section class="panel doctors-panel">
+                    <div class="panel-header"><div><p class="section-label">SPECIALISTS</p><h2>Available Doctors</h2></div></div>
+                    <div id="doctorPreview" class="doctor-list"></div>
+                </section>
+            </div>
+        </section>
+
+        <section id="appointmentsView" class="view">
+            <div class="panel page-panel">
+                <div class="panel-header"><div><p class="section-label">SCHEDULE</p><h2>All Appointments</h2></div><button class="primary-button" data-action="new-appointment">+ Book appointment</button></div>
+                <div class="table-wrap"><table><thead><tr><th>Patient</th><th>Doctor</th><th>Date & Time</th><th>Status</th><th>Actions</th></tr></thead><tbody id="appointmentTable"></tbody></table></div>
+            </div>
+        </section>
+
+        <section id="doctorsView" class="view">
+            <div class="panel page-panel">
+                <div class="panel-header"><div><p class="section-label">TEAM</p><h2>Doctors</h2></div><select id="departmentFilter"><option value="">All departments</option></select></div>
+                <div id="doctorGrid" class="doctor-grid"></div>
+            </div>
+        </section>
+
+        <section id="patientsView" class="view">
+            <div class="panel page-panel">
+                <div class="panel-header"><div><p class="section-label">DATABASE</p><h2>Patients</h2></div><div class="header-search"><input id="patientSearch" placeholder="Search name or phone"><button class="primary-button" data-action="new-patient">+ Register patient</button></div></div>
+                <div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Date of birth</th></tr></thead><tbody id="patientTable"></tbody></table></div>
+            </div>
+        </section>
+
+        <section id="prescriptionsView" class="view">
+            <div class="panel page-panel">
+                <div class="panel-header"><div><p class="section-label">MEDICAL RECORDS</p><h2>Prescriptions</h2></div><button class="primary-button" data-action="new-prescription">+ Add prescription</button></div>
+                <div id="prescriptionGrid" class="prescription-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal" class="modal" aria-hidden="true">
+        <div class="modal-card">
+            <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+    <div id="toast" class="toast"></div>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
