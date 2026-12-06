@@ -1,3 +1,5 @@
+from datetime import date
+
 from .patterns import RepositoryFactory, AppointmentObserver, SingletonMeta
 
 
@@ -34,6 +36,8 @@ class ClinicService(metaclass=SingletonMeta):
             payload["doctor_id"], payload["appointment_date"], payload["appointment_time"]
         ):
             raise ValueError("This doctor already has an appointment at the selected time")
+        if date.fromisoformat(payload["appointment_date"]) < date.today():  # NEW
+            raise ValueError("Appointment date cannot be in the past")  # NEW
         appointment = self.repositories.appointments().create(payload)
         for observer in self.observers:
             observer.appointment_created(appointment)
