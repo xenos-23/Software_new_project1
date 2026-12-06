@@ -74,3 +74,15 @@ def test_update_and_cancel_appointment(client):
     cancelled = client.delete("/api/appointments/1")
     assert cancelled.status_code == 200
 
+    
+def test_booking_in_the_past_is_rejected(client):
+    payload = {
+        "patient_id": 1,
+        "doctor_id": 1,
+        "appointment_date": "2020-01-01",
+        "appointment_time": "09:30",
+        "reason": "Test",
+    }
+    response = client.post("/api/appointments", json=payload)
+    assert response.status_code == 400
+    assert "past" in response.get_json()["error"].lower()
