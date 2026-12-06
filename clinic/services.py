@@ -28,6 +28,11 @@ class ClinicService(metaclass=SingletonMeta):
     def list_appointments(self):
         return self.repositories.appointments().list_all()
 
+    @staticmethod
+    def _ensure_not_in_past(appointment_date):
+        if date.fromisoformat(appointment_date) < date.today():
+            raise ValueError("Appointment date cannot be in the past")
+
     def book_appointment(self, payload):
         required = ("patient_id", "doctor_id", "appointment_date", "appointment_time")
         if any(payload.get(field) in (None, "") for field in required):
@@ -36,8 +41,7 @@ class ClinicService(metaclass=SingletonMeta):
             payload["doctor_id"], payload["appointment_date"], payload["appointment_time"]
         ):
             raise ValueError("This doctor already has an appointment at the selected time")
-        if date.fromisoformat(payload["appointment_date"]) < date.today():  # NEW
-            raise ValueError("Appointment date cannot be in the past")  # NEW
+        self._ensure_not_in_past(payload["appointment_date"])
         appointment = self.repositories.appointments().create(payload)
         for observer in self.observers:
             observer.appointment_created(appointment)
